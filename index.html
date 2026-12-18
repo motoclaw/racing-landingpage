@@ -38,7 +38,7 @@ a{color:#C4E22E}a:hover{color:#ffffff}
 input,textarea{font:inherit}
 input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.marquee{animation:none}.pola,.btn-main{transition:none}}
-@media (max-width:560px){.badge{left:auto!important;right:-6px!important;bottom:auto!important;top:-6px!important;width:100px!important;height:100px!important}.badge span:last-child{font-size:30px!important}.logo span:first-child{font-size:21px!important}.navlinks .btn-main{padding:11px 14px!important;font-size:14px!important;white-space:nowrap}}
+@media (max-width:560px){.badge{left:auto!important;right:-6px!important;bottom:auto!important;top:-6px!important;width:100px!important;height:100px!important}.badge span:last-child{font-size:30px!important}.logo img{height:23px!important;width:auto!important}.logo .rt{font-size:8.5px!important}.navlinks .btn-main{padding:11px 14px!important;font-size:14px!important;white-space:nowrap}}
 @media (max-width:900px){
 .hero,.contact{grid-template-columns:minmax(0,1fr);gap:40px}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -48,16 +48,16 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .h1big{font-size:52px!important}
 }
 @media (max-width:560px){.formgrid{grid-template-columns:minmax(0,1fr)}.h1big{font-size:42px!important}}
-</style>
+.rt{display:block;align-self:center;font-family:"Poppins",sans-serif;font-weight:700;line-height:1;color:#f2f2f2;text-transform:uppercase;white-space:nowrap;letter-spacing:.68em;word-spacing:.35em;padding-left:.68em;margin-top:.2em;transform:translateX(-.2em) skewX(-24deg);transform-origin:50% 100%}</style>
 </head>
 <body>
 <div style="--acc: #C4E22E; background: #111111; color: #F5F5F5; font-family: 'Poppins', system-ui, sans-serif; min-height: 100vh; overflow: hidden">
 
 <header style="position: relative; z-index: 5; border-bottom: 1px solid rgba(245,245,245,.08)">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 24px">
-<a class="logo" href="https://www.mtbcoach.de/racingteam" style="text-decoration: none; display: flex; flex-direction: column; line-height: 1; white-space: nowrap">
-<span style="font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.5px; transform: skewX(-10deg); display: inline-block; color: #F5F5F5">MTB <span style="color: var(--acc)">COACH</span></span>
-<span style="font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 5.5px; color: #bdbdbd; margin-top: 4px">RACING TEAM</span>
+<a class="logo" href="https://www.mtbcoach.de/racingteam" style="text-decoration: none; display: inline-flex; width: max-content; flex-direction: column; line-height: 1; white-space: nowrap">
+<img src="logo-mtbcoach.svg" alt="MTB COACH" width="302" height="40" style="display: block; height: 40px; width: auto; align-self: flex-start">
+<span class="rt" style="font-size: 14.8px">RACING TEAM</span>
 </a>
 <nav class="navlinks" aria-label="Hauptnavigation">
 <a class="hide-m" href="https://www.mtbcoach.de/racingteam" style="color: #F5F5F5; text-decoration: none; font-size: 15px">Das Team</a>
@@ -205,7 +205,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 
 <footer style="background: #0B0B0B; padding: 48px 0 40px">
 <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #9a9a9a">
-<span style="font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 20px; color: #F5F5F5; transform: skewX(-10deg); display: inline-block">MTB <span style="color: var(--acc)">COACH</span> <span style="font-size: 12px; letter-spacing: 4px; color: #bdbdbd">RACING TEAM</span></span>
+<span style="display: inline-flex; flex-direction: column; width: max-content"><img src="logo-mtbcoach.svg" alt="MTB COACH" width="227" height="30" style="display: block; height: 30px; width: auto; align-self: flex-start"><span class="rt" style="font-size: 11.1px">RACING TEAM</span></span>
 <nav style="display: flex; gap: 22px; flex-wrap: wrap" aria-label="Fußzeile">
 <a href="https://www.mtbcoach.de/racingteam" style="color: #cfcfcf; text-decoration: none">Mehr übers Team</a>
 <a href="https://www.mtbcoach.de" style="color: #cfcfcf; text-decoration: none">mtbcoach.de</a>
