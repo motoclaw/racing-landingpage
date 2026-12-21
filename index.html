@@ -189,7 +189,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 <div class="igrow" id="igrow"><div class="igtile" data-id="DWI4sLXDGGz"><p class="igv">1,1 Mio.</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DWI4sLXDGGz/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DVSwTZrjOrB"><p class="igv">206.000</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DVSwTZrjOrB/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DVrSOJbDF3O"><p class="igv">68.200</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DVrSOJbDF3O/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DfF0oXRxSLa"><p class="igv">4.727</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DfF0oXRxSLa/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DdBMabToRwi"><p class="igv">1.543</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DdBMabToRwi/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="Db7iYxstGkw"><p class="igv">860</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/Db7iYxstGkw/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div></div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
 <button type="button" id="igload" style="background: var(--acc); color: #111111; border: 0; border-radius: 6px; padding: 16px 28px; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">Beiträge von Instagram laden</button>
-<p style="margin: 0; color: #8a8a8a; font-size: 13px; max-width: 560px; line-height: 1.5">Mit dem Klick werden Inhalte von Instagram (Meta) geladen. Dabei werden Daten an Meta übertragen. Mehr dazu in der Datenschutzerklärung.</p>
+<p style="margin: 0; color: #8a8a8a; font-size: 13px; max-width: 560px; line-height: 1.5">Mit dem Klick werden Inhalte von Instagram (Meta) über den Dienst Elfsight geladen. Dabei werden Daten an Elfsight und Meta übertragen. Mehr dazu in der Datenschutzerklärung.</p>
 </div>
 </div>
 </section>
@@ -259,7 +259,7 @@ location.href='mailto:info@mtbcoach.de?subject='+encodeURIComponent('Partneranfr
 })();
 </script>
 <script>
-(function(){var b=document.getElementById('igload');if(!b)return;b.addEventListener('click',function(){document.querySelectorAll('#igrow .igtile').forEach(function(t){var f=document.createElement('iframe');f.src='https://www.instagram.com/reel/'+t.dataset.id+'/embed';f.loading='lazy';f.setAttribute('allowtransparency','true');f.title='Instagram-Beitrag von MTB COACH Racing Team';t.innerHTML='';t.appendChild(f)});b.style.display='none'})})();
+(function(){var b=document.getElementById('igload');if(!b)return;b.addEventListener('click',function(){var row=document.getElementById('igrow');row.className='igwidget';row.innerHTML='<div class="elfsight-app-fb7adada-9a7d-4928-bd1c-2e815f072bc9" data-elfsight-app-lazy></div>';var sc=document.createElement('script');sc.src='https://elfsightcdn.com/platform.js';sc.async=true;document.body.appendChild(sc);b.style.display='none'})})();
 </script>
 </body>
 </html>
