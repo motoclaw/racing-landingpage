@@ -81,7 +81,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 </div>
 <div style="position: relative; display: flex; justify-content: center; padding: 24px 0">
 <div class="pola" style="background: #F5F5F5; padding: 14px 14px 56px; transform: rotate(3deg); box-shadow: 0 30px 80px rgba(0,0,0,.55); width: 100%; max-width: 380px; box-sizing: border-box; position: relative">
-<video id="herovid" src="hero-720.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rennszenen des MTB COACH Racing Teams" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; background: #222"></video>
+<video id="herovid" src="hero-720-v2.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rennszenen des MTB COACH Racing Teams" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; background: #222"></video>
 <button type="button" id="soundbtn" aria-pressed="false" aria-label="Ton einschalten" style="position: absolute; right: 26px; bottom: 70px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; background: rgba(17,17,17,.78); color: #C4E22E; border: 1.5px solid rgba(196,226,46,.7); border-radius: 999px; padding: 9px 15px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; cursor: pointer">TON AN</button>
 <p style="position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 18px; color: #111111; transform: skewX(-8deg)">LIVE FROM THE TRAIL</p>
 <div style="position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: rgba(196,226,46,.85); transform: rotate(-4deg)" aria-hidden="true"></div>
@@ -221,7 +221,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 </div>
 <script>
 (function(){
-(function(){var v=document.getElementById('herovid'),n=navigator.connection;if(v&&n&&(n.saveData||/^(slow-2g|2g|3g)$/.test(n.effectiveType||''))){v.src='hero.mp4'}})();
+(function(){var v=document.getElementById('herovid'),n=navigator.connection;if(v&&n&&(n.saveData||/^(slow-2g|2g|3g)$/.test(n.effectiveType||''))){v.src='hero-v2.mp4'}})();
 (function(){var v=document.getElementById('herovid'),b=document.getElementById('soundbtn');if(!v||!b)return;b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.volume=1;var p=v.play();if(p&&p.catch){p.catch(function(){})}}b.textContent=v.muted?'TON AN':'TON AUS';b.setAttribute('aria-pressed',v.muted?'false':'true');b.setAttribute('aria-label',v.muted?'Ton einschalten':'Ton ausschalten')})})();
 document.querySelectorAll('video').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch){p.catch(function(){})}});
 var f=document.getElementById('anfrage');
