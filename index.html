@@ -48,12 +48,18 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .h1big{font-size:52px!important}
 }
 @media (max-width:560px){.formgrid{grid-template-columns:minmax(0,1fr)}.h1big{font-size:42px!important}}
-.igrow{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.igtile{flex:0 0 min(328px,78vw);height:600px;scroll-snap-align:start;background:#1A1A1A;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;overflow:hidden;position:relative}
-.igtile .igv{margin:0;font-family:'Manrope','Poppins',sans-serif;font-weight:800;font-size:44px;letter-spacing:-1px;color:var(--acc);line-height:1}
-.igtile .igl{margin:0;color:#9a9a9a;font-size:14px;letter-spacing:2px;text-transform:uppercase}
-.igtile .igo{margin-top:22px;color:#f5f5f5;font-size:14px;text-decoration:underline}
-.igtile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.igfollow{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#111111;text-decoration:none;font-family:'Manrope','Poppins',sans-serif;font-weight:800;font-size:18px;padding:16px 28px;border-radius:6px;transition:transform .15s}.igfollow:hover{transform:translateY(-2px)}
+.igstage{position:relative;border-radius:12px;overflow:hidden;min-height:440px;background:#1A1A1A;display:flex;align-items:center;justify-content:center}
+.igmosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.igmosaic img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) brightness(.8)}
+.igstage:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(17,17,17,.15),rgba(17,17,17,.72))}
+.igcenter{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:24px}
+.igkick{margin:0;font-family:'Manrope','Poppins',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;color:var(--acc)}
+.igbig{margin:0;font-family:'Manrope','Poppins',sans-serif;font-weight:800;font-size:44px;line-height:1.05;letter-spacing:-1.2px;text-transform:uppercase}
+.igbtn{display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#111111;border:0;border-radius:6px;padding:20px 36px;font-family:'Manrope','Poppins',sans-serif;font-weight:800;font-size:20px;cursor:pointer;transform:rotate(-1.2deg);box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .15s}
+.igbtn:hover{transform:rotate(0) translateY(-2px)}
+.igplay{font-size:15px}
+@media(max-width:700px){.igmosaic{grid-template-columns:repeat(2,1fr)}.igbig{font-size:30px}.igstage{min-height:380px}}
 </style>
 </head>
 <body>
@@ -184,13 +190,17 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 <p style="margin: 0; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 3px; color: var(--acc)">LIVE AUF INSTAGRAM</p>
 <h2 style="margin: 0; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.04; letter-spacing: -1.5px; text-transform: uppercase">Rennalltag. Ungefiltert.</h2>
 </div>
-<a href="https://www.instagram.com/mtbcoach.racingteam/" target="_blank" rel="noopener" style="color: var(--acc); font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 18px; text-decoration: none">@mtbcoach.racingteam folgen →</a>
+<a href="https://www.instagram.com/mtbcoach.racingteam/" target="_blank" rel="noopener" class="igfollow">@mtbcoach.racingteam folgen <span aria-hidden="true">→</span></a>
 </div>
-<div class="igrow" id="igrow"><div class="igtile" data-id="DWI4sLXDGGz"><p class="igv">1,1 Mio.</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DWI4sLXDGGz/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DVSwTZrjOrB"><p class="igv">206.000</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DVSwTZrjOrB/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DVrSOJbDF3O"><p class="igv">68.200</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DVrSOJbDF3O/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DfF0oXRxSLa"><p class="igv">4.727</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DfF0oXRxSLa/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DdBMabToRwi"><p class="igv">1.543</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DdBMabToRwi/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="Db7iYxstGkw"><p class="igv">860</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/Db7iYxstGkw/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
-<button type="button" id="igload" style="background: var(--acc); color: #111111; border: 0; border-radius: 6px; padding: 16px 28px; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">Beiträge von Instagram laden</button>
-<p style="margin: 0; color: #8a8a8a; font-size: 13px; max-width: 560px; line-height: 1.5">Mit dem Klick werden Inhalte von Instagram (Meta) über den Dienst Elfsight geladen. Dabei werden Daten an Elfsight und Meta übertragen. Mehr dazu in der Datenschutzerklärung.</p>
+<div id="igstage" class="igstage">
+<div class="igmosaic" aria-hidden="true"><img src="06A8143.jpg" alt=""><img src="06A8249.jpg" alt=""><img src="06A7435.jpg" alt=""><img src="06A8178.jpg" alt=""></div>
+<div class="igcenter">
+<p class="igkick">DIREKT VOM TRAIL</p>
+<p class="igbig">Schau ins Team-Tagebuch.</p>
+<button type="button" id="igload" class="igbtn"><span aria-hidden="true" class="igplay">&#9654;</span> Feed live laden</button>
 </div>
+</div>
+<p style="margin: 0; color: #8a8a8a; font-size: 13px; line-height: 1.5; max-width: 640px">Mit dem Klick werden Beiträge über den Dienst Elfsight von Instagram (Meta) geladen. Dabei werden Daten an Elfsight und Meta übertragen. Details in der <a href="https://www.mtbcoach.de/datenschutz" style="color: #cfcfcf">Datenschutzerklärung</a>.</p>
 </div>
 </section>
 
@@ -259,7 +269,7 @@ location.href='mailto:info@mtbcoach.de?subject='+encodeURIComponent('Partneranfr
 })();
 </script>
 <script>
-(function(){var b=document.getElementById('igload');if(!b)return;b.addEventListener('click',function(){var row=document.getElementById('igrow');row.className='igwidget';row.innerHTML='<div class="elfsight-app-fb7adada-9a7d-4928-bd1c-2e815f072bc9" data-elfsight-app-lazy></div>';var sc=document.createElement('script');sc.src='https://elfsightcdn.com/platform.js';sc.async=true;document.body.appendChild(sc);b.style.display='none'})})();
+(function(){var b=document.getElementById('igload');if(!b)return;b.addEventListener('click',function(){var st=document.getElementById('igstage');st.className='igwidget';st.removeAttribute('style');st.innerHTML='<div class="elfsight-app-fb7adada-9a7d-4928-bd1c-2e815f072bc9" data-elfsight-app-lazy></div>';var sc=document.createElement('script');sc.src='https://elfsightcdn.com/platform.js';sc.async=true;document.body.appendChild(sc)})})();
 </script>
 </body>
 </html>
