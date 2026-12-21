@@ -48,6 +48,12 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .h1big{font-size:52px!important}
 }
 @media (max-width:560px){.formgrid{grid-template-columns:minmax(0,1fr)}.h1big{font-size:42px!important}}
+.igrow{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.igtile{flex:0 0 min(328px,78vw);height:600px;scroll-snap-align:start;background:#1A1A1A;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;overflow:hidden;position:relative}
+.igtile .igv{margin:0;font-family:'Manrope','Poppins',sans-serif;font-weight:800;font-size:44px;letter-spacing:-1px;color:var(--acc);line-height:1}
+.igtile .igl{margin:0;color:#9a9a9a;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.igtile .igo{margin-top:22px;color:#f5f5f5;font-size:14px;text-decoration:underline}
+.igtile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 </style>
 </head>
 <body>
@@ -171,6 +177,23 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 </div>
 </section>
 
+<section id="feed" style="padding: 104px 0 88px; border-bottom: 1px solid rgba(245,245,245,.08)">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 3px; color: var(--acc)">LIVE AUF INSTAGRAM</p>
+<h2 style="margin: 0; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.04; letter-spacing: -1.5px; text-transform: uppercase">Rennalltag. Ungefiltert.</h2>
+</div>
+<a href="https://www.instagram.com/mtbcoach.racingteam/" target="_blank" rel="noopener" style="color: var(--acc); font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 18px; text-decoration: none">@mtbcoach.racingteam folgen →</a>
+</div>
+<div class="igrow" id="igrow"><div class="igtile" data-id="DWI4sLXDGGz"><p class="igv">1,1 Mio.</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DWI4sLXDGGz/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DVSwTZrjOrB"><p class="igv">206.000</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DVSwTZrjOrB/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DVrSOJbDF3O"><p class="igv">68.200</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DVrSOJbDF3O/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DfF0oXRxSLa"><p class="igv">4.727</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DfF0oXRxSLa/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="DdBMabToRwi"><p class="igv">1.543</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/DdBMabToRwi/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div><div class="igtile" data-id="Db7iYxstGkw"><p class="igv">860</p><p class="igl">Aufrufe</p><a href="https://www.instagram.com/reel/Db7iYxstGkw/" target="_blank" rel="noopener" class="igo">Reel auf Instagram ansehen →</a></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<button type="button" id="igload" style="background: var(--acc); color: #111111; border: 0; border-radius: 6px; padding: 16px 28px; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">Beiträge von Instagram laden</button>
+<p style="margin: 0; color: #8a8a8a; font-size: 13px; max-width: 560px; line-height: 1.5">Mit dem Klick werden Inhalte von Instagram (Meta) geladen. Dabei werden Daten an Meta übertragen. Mehr dazu in der Datenschutzerklärung.</p>
+</div>
+</div>
+</section>
+
 <section style="padding: 72px 0; border-bottom: 1px solid rgba(245,245,245,.08)">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 26px; align-items: center; text-align: center">
 <p style="margin: 0; font-family: 'Manrope', 'Poppins', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 3px; color: #9a9a9a">SCHON MIT UNS AM START</p>
@@ -234,6 +257,9 @@ var lines=['Name: '+g('name'),'Firma: '+g('firma'),'E-Mail: '+g('email'),'Telefo
 location.href='mailto:info@mtbcoach.de?subject='+encodeURIComponent('Partneranfrage MTB COACH Racing Team'+(g('firma')?' – '+g('firma'):''))+'&body='+encodeURIComponent(lines.join('\n'));
 });
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('igload');if(!b)return;b.addEventListener('click',function(){document.querySelectorAll('#igrow .igtile').forEach(function(t){var f=document.createElement('iframe');f.src='https://www.instagram.com/reel/'+t.dataset.id+'/embed';f.loading='lazy';f.setAttribute('allowtransparency','true');f.title='Instagram-Beitrag von MTB COACH Racing Team';t.innerHTML='';t.appendChild(f)});b.style.display='none'})})();
 </script>
 </body>
 </html>
