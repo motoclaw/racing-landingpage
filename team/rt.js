@@ -41,9 +41,8 @@
     '<a class="rt-btn" href="https://www.instagram.com/mtbcoach.racingteam/" target="_blank" rel="noopener">@mtbcoach.racingteam folgen</a></div>' +
     '<div class="rt-shots">' +
     '<div style="grid-column:span 5;grid-row:span 2"><img loading="lazy" src="' + B + 'rennalltag-leo.jpg" alt="Leo in der Luft vor Bergkulisse"></div>' +
-    '<div style="grid-column:span 7"><img loading="lazy" style="object-position:50% 40%" src="' + B + 'rennalltag-wald.jpg" alt="Fahrer im Rennen im Wald, Bewegungsunschärfe"></div>' +
-    '<div style="grid-column:span 4"><img loading="lazy" src="' + B + 'rennalltag-pink.jpg" alt="Fahrerin im pinken Helm fährt schnell durch den Wald"></div>' +
-    '<div style="grid-column:span 3"><img loading="lazy" style="object-position:50% 25%" src="' + B + 'rennalltag-leon.jpg" alt="Leon springt auf einem steinigen Hang"></div></div>' +
+    '<div style="grid-column:span 7"><img loading="lazy" src="' + B + 'rennalltag-pink.jpg" alt="Fahrerin im pinken Helm fährt schnell durch den Wald"></div>' +
+    '<div style="grid-column:span 7"><img loading="lazy" style="object-position:50% 30%" src="' + B + 'rennalltag-leon.jpg" alt="Leon springt auf einem steinigen Hang"></div></div>' +
     '<div class="rt-cta"><h2>Hier fehlt noch dein Logo.</h2><p>Sichtbar auf Trikot, Bike und in jedem Reel. Wir finden gemeinsam das Format, das passt.</p>' +
     '<a class="rt-btn" href="https://racing.mtbcoach.de/?utm_source=mtbcoach&utm_medium=website&utm_campaign=racingteam">Partner werden →</a></div></div>';
 
