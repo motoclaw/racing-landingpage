@@ -117,9 +117,10 @@
       blk.style.display = 'none';
       var box = document.createElement('div'); box.className = 'rt-hero';
       box.innerHTML = '<div class="rt-hk">Racing Team</div><h1 class="rt-h1">Klein im Team.<br>Groß auf der Stage.</h1>' +
-        '<p class="rt-hp">Wir sind ein <span class="rt-fl">kleines Rennteam mit großen Ideen</span> und einer Leidenschaft für’s Racing, egal ob CC, Marathon, Enduro oder DH!</p>' +
+        '<p class="rt-hp">Wir sind ein <span class="rt-ul">kleines Rennteam mit großen Ideen</span> und einer Leidenschaft für’s Racing, egal ob CC, Marathon, Enduro oder DH!</p>' +
         '<div class="rt-stats">' + [['8', 'Racer im Core-Team'], ['15–22', 'Jahre im Core-Team'], ['3', 'Disziplinen, Fokus Enduro'], ['1,6 Mio.', 'Reel-Aufrufe, 70 % von Nicht-Followern']]
           .map(function (x) { return '<div><div class="rt-sn">' + x[0] + '</div><div class="rt-sl">' + x[1] + '</div></div>'; }).join('') + '</div>';
+      var sh = document.createElement('div'); sh.className = 'rt-shade'; hero.appendChild(sh);
       hero.appendChild(box);
     } catch (e) {}
   }
