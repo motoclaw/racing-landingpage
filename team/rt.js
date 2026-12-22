@@ -14,10 +14,10 @@
   ];
   /* Nachwuchsteam: Einträge wie oben ergänzen (nur Vorname, Alter). Solange leer, bleibt der Bereich unsichtbar. */
   var kids = [
-    { n: '[Name]', a: '[Alter]', img: '', alt: '' },
-    { n: '[Name]', a: '[Alter]', img: '', alt: '' },
-    { n: '[Name]', a: '[Alter]', img: '', alt: '' },
-    { n: '[Name]', a: '[Alter]', img: '', alt: '' }
+    { n: 'Adi', a: '[Alter]', img: '', alt: '' },
+    { n: 'Moritz', a: '[Alter]', img: '', alt: '' },
+    { n: 'Nicolas', a: '[Alter]', img: '', alt: '' },
+    { n: 'Mika', a: '[Alter]', img: '', alt: '' }
   ];
   var tilt = ['-1.8', '1.2', '-0.8', '1.8'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
