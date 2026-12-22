@@ -147,8 +147,16 @@
       img.src = 'https://racing.mtbcoach.de/team/band.jpg';
       img.style.objectFit = 'cover'; img.style.objectPosition = '20% 50%';
       var sh = document.createElement('div');
-      sh.style.cssText = 'position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,0) 20%,rgba(20,20,20,.72) 100%);pointer-events:none';
+      sh.style.cssText = 'position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,0) 30%,rgba(20,20,20,.72) 100%);pointer-events:none';
       img.parentNode.appendChild(sh);
+      var q = [].filter.call(sec.querySelectorAll('.fe-block'), function (x) { return /LIFE IS/i.test(x.textContent); })[0];
+      if (q) {
+        q.style.overflow = 'visible'; q.style.zIndex = '2';
+        var h = q.querySelector('h1,h2,h3,p');
+        if (h) {
+          h.style.cssText += ';text-align:left!important;max-width:520px;margin:0 56px 0 auto!important;font-size:clamp(26px,3.6vw,52px)!important;line-height:1.05!important';
+        }
+      }
     } catch (e) {}
   }
   swap();
