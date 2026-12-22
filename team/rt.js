@@ -1,0 +1,92 @@
+/* MTB COACH Racing Team – Team-Bereich. Wird per Code-Block auf mtbcoach.de/racingteam eingebunden.
+   Texte der Rückseiten hier pflegen (bio, disc, goal, quote). Leere Felder werden nicht angezeigt. */
+(function () {
+  var B = 'https://racing.mtbcoach.de/team/';
+  var riders = [
+    { n: 'Leo', a: 20, img: 'leo.jpg', alt: 'Leo mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' },
+    { n: 'Leon', a: 22, img: 'leon.jpg', alt: 'Leon lächelt in die Kamera', bio: '', disc: '', goal: '', quote: '' },
+    { n: 'Louis', a: 16, img: 'louis.jpg', alt: 'Louis mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' },
+    { n: 'Lucie', a: 19, img: '', alt: '', bio: '', disc: '', goal: '', quote: '' },
+    { n: 'Philip', a: 17, img: 'philip.jpg', alt: 'Philip mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' },
+    { n: 'Nils', a: 15, img: 'nils.jpg', alt: 'Nils mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' },
+    { n: 'Nynke', a: 17, img: 'nynke.jpg', alt: 'Nynke im pinken Helm', bio: '', disc: '', goal: '', quote: '' },
+    { n: 'Jona', a: 18, img: 'jona.jpg', alt: 'Jona mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' }
+  ];
+  /* Nachwuchsteam: Einträge wie oben ergänzen (nur Vorname, Alter). Solange leer, bleibt der Bereich unsichtbar. */
+  var kids = [];
+  var tilt = ['-1.8', '1.2', '-0.8', '1.8'];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function photo(r) {
+    return r.img ? '<img class="rt-ph" loading="lazy" src="' + B + r.img + '" alt="' + esc(r.alt) + '">'
+      : '<div class="rt-nop"><b>?</b><span>Foto folgt</span></div>';
+  }
+  function card(r, i, tag, off) {
+    return '<' + tag + ' class="rt-card" style="transform:rotate(' + tilt[(i + off) % 4] + 'deg)"' +
+      (tag === 'button' ? ' type="button" data-i="' + i + '" aria-label="' + esc(r.n) + ', ' + r.a + ' Jahre, Karte öffnen"' : '') + '>' +
+      photo(r) + '<div class="rt-cap"><div><div class="rt-nm">' + esc(r.n) + '</div><div class="rt-ag">' + r.a + ' Jahre</div></div>' +
+      (tag === 'button' ? '<div class="rt-plus" aria-hidden="true">+</div>' : '') + '</div></' + tag + '>';
+  }
+  var html = '<div class="rt-in"><h2 class="rt-c">Das Team</h2><div class="rt-sub">' + (kids.length ? 'Core-Team und Nachwuchs. Ein Ziel: schneller.' : 'Acht Fahrer. Ein Ziel: schneller.') + '</div>' +
+    '<div class="rt-kick">Core-Team</div><div class="rt-grid">' + riders.map(function (r, i) { return card(r, i, 'button', 0); }).join('') + '</div>';
+  if (kids.length) {
+    html += '<div class="rt-kick" style="margin-top:88px">Nachwuchsteam</div><p class="rt-p">Die nächste Generation, mit dem gleichen Ziel. Hier fahren die Jüngsten im Team.</p>' +
+      '<div class="rt-grid">' + kids.map(function (r, i) { return card(r, i, 'div', 1); }).join('') + '</div>';
+  }
+  html += '<div class="rt-head"><div><div class="rt-kick">Direkt vom Trail</div><h2 style="margin-top:10px">Rennalltag. Ungefiltert.</h2></div>' +
+    '<a class="rt-btn" href="https://www.instagram.com/mtbcoach.racingteam/" target="_blank" rel="noopener">@mtbcoach.racingteam folgen</a></div>' +
+    '<div class="rt-shots">' +
+    '<div style="grid-column:span 5;grid-row:span 2"><img loading="lazy" src="' + B + 'rennalltag-leo.jpg" alt="Leo in der Luft vor Bergkulisse"></div>' +
+    '<div style="grid-column:span 7"><img loading="lazy" style="object-position:50% 40%" src="' + B + 'rennalltag-wald.jpg" alt="Fahrer im Rennen im Wald, Bewegungsunschärfe"></div>' +
+    '<div style="grid-column:span 4"><img loading="lazy" src="' + B + 'rennalltag-pink.jpg" alt="Fahrerin im pinken Helm fährt schnell durch den Wald"></div>' +
+    '<div style="grid-column:span 3"><img loading="lazy" style="object-position:50% 25%" src="' + B + 'rennalltag-leon.jpg" alt="Leon springt auf einem steinigen Hang"></div></div>' +
+    '<div class="rt-cta"><h2>Hier fehlt noch dein Logo.</h2><p>Sichtbar auf Trikot, Bike und in jedem Reel. Wir finden gemeinsam das Format, das passt.</p>' +
+    '<a class="rt-btn" href="https://racing.mtbcoach.de/?utm_source=mtbcoach&utm_medium=website&utm_campaign=racingteam">Partner werden →</a></div></div>';
+
+  var root = document.getElementById('rt-root');
+  if (!root) return;
+  root.className = 'rt';
+  root.innerHTML = html;
+
+  var ov = null, cur = 0, last = null, timer = null;
+  var reduced = false; try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function back(r) {
+    return '<div class="rt-bk">MTB COACH Racing Team</div><div class="rt-bn">' + esc(r.n) + '</div><div class="rt-ba">' + r.a + ' Jahre</div><div class="rt-hr"></div>' +
+      (r.bio ? '<div class="rt-bio">' + esc(r.bio) + '</div>' : '<div class="rt-bio">Steckbrief folgt.</div>') +
+      ((r.disc || r.goal) ? '<div class="rt-kv">' + (r.disc ? '<i>Disziplin:</i> ' + esc(r.disc) + '<br>' : '') + (r.goal ? '<i>Ziel 2027:</i> ' + esc(r.goal) : '') + '</div>' : '') +
+      (r.quote ? '<div class="rt-q">' + esc(r.quote) + '</div>' : '');
+  }
+  function show(i) {
+    cur = (i + riders.length) % riders.length; var r = riders[cur];
+    ov.querySelector('.rt-fp').classList.remove('on');
+    ov.querySelector('.rt-fl').textContent = 'Umdrehen';
+    ov.querySelector('.rt-f').innerHTML = (r.img ? '<img src="' + B + r.img + '" alt="' + esc(r.alt) + '">' : '<div class="rt-nop"><b>?</b><span>Foto folgt</span></div>') +
+      '<div class="rt-fn"><div class="rt-nm">' + esc(r.n) + '</div><div class="rt-ag">' + r.a + ' Jahre</div></div>';
+    ov.querySelector('.rt-b').innerHTML = back(r);
+    clearTimeout(timer); timer = setTimeout(flip, reduced ? 0 : 450);
+  }
+  function flip() {
+    var fp = ov.querySelector('.rt-fp'); fp.classList.toggle('on');
+    ov.querySelector('.rt-fl').textContent = fp.classList.contains('on') ? 'Zurück zum Foto' : 'Umdrehen';
+  }
+  function close() { clearTimeout(timer); if (ov) { ov.remove(); ov = null; } document.removeEventListener('keydown', key); if (last) last.focus(); }
+  function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1); }
+  function open(i, btn) {
+    last = btn; if (ov) ov.remove();
+    ov = document.createElement('div'); ov.className = 'rt';
+    ov.style.cssText = 'background:none;padding:0';
+    ov.innerHTML = '<div class="rt-ov" role="dialog" aria-modal="true" aria-label="Fahrerkarte"><div class="rt-bd"></div>' +
+      '<button type="button" class="rt-x" aria-label="Schließen">×</button><div class="rt-row">' +
+      '<button type="button" class="rt-nv" data-d="-1" aria-label="Vorheriger Fahrer">‹</button><div class="rt-col"><div class="rt-per"><div class="rt-fp"><div class="rt-f"></div><div class="rt-b"></div></div></div>' +
+      '<button type="button" class="rt-fl">Umdrehen</button></div><button type="button" class="rt-nv" data-d="1" aria-label="Nächster Fahrer">›</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.rt-bd').onclick = close; ov.querySelector('.rt-x').onclick = close;
+    ov.querySelector('.rt-fl').onclick = flip;
+    Array.prototype.forEach.call(ov.querySelectorAll('.rt-nv'), function (b) { b.onclick = function () { show(cur + parseInt(b.getAttribute('data-d'), 10)); }; });
+    document.addEventListener('keydown', key);
+    show(i); ov.querySelector('.rt-x').focus();
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-i]') : null;
+    if (b) open(parseInt(b.getAttribute('data-i'), 10), b);
+  });
+})();
