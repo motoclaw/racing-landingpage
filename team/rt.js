@@ -131,3 +131,25 @@
   }
   init();
 })();
+
+/* Zitat-Band im Footer: nur auf dieser Seite anderes Foto */
+(function () {
+  var tries = 0;
+  function swap() {
+    try {
+      var f = document.querySelector('footer');
+      var img = f && f.querySelector('section .section-background img');
+      var sec = img && img.closest('section');
+      if (!img || !/LIFE IS TOO SHORT/i.test(sec.textContent)) { if (tries++ < 40) setTimeout(swap, 250); return; }
+      if (img.getAttribute('data-rt')) return;
+      img.setAttribute('data-rt', '1');
+      img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.removeAttribute('data-src'); img.removeAttribute('data-srcset');
+      img.src = 'https://racing.mtbcoach.de/team/band.jpg';
+      img.style.objectFit = 'cover'; img.style.objectPosition = '20% 50%';
+      var sh = document.createElement('div');
+      sh.style.cssText = 'position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,0) 20%,rgba(20,20,20,.72) 100%);pointer-events:none';
+      img.parentNode.appendChild(sh);
+    } catch (e) {}
+  }
+  swap();
+})();
