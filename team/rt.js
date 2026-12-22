@@ -100,3 +100,42 @@
     if (b) open(parseInt(b.getAttribute('data-i'), 10), b);
   });
 })();
+
+/* Hero: Überschrift über und Kennzahlen unter dem vorhandenen Statement-Text */
+(function () {
+  function init() {
+    try {
+      var root = document.getElementById('rt-root'); if (!root) return;
+      var secs = document.querySelectorAll('main section.page-section'), hero = null;
+      for (var i = 0; i < secs.length; i++) { if (!secs[i].contains(root)) { hero = secs[i]; break; } }
+      if (!hero) return;
+      var blk = null, bl = hero.querySelectorAll('.fe-block');
+      for (var j = 0; j < bl.length; j++) { if (/Rennteam/.test(bl[j].textContent)) { blk = bl[j]; break; } }
+      if (!blk) return;
+      if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
+      var box = hero.querySelector('.rt-hero');
+      if (!box) {
+        box = document.createElement('div'); box.className = 'rt-hero';
+        box.innerHTML = '<div class="rt-hk">Racing Team</div><h1 class="rt-h1">Klein im Team.<br>Groß auf der Stage.</h1>';
+        hero.appendChild(box);
+        var st = document.createElement('div'); st.className = 'rt-stats';
+        st.innerHTML = [['8', 'Racer im Core-Team'], ['15–22', 'Jahre im Core-Team'], ['3', 'Disziplinen, Fokus Enduro'], ['1,6 Mio.', 'Reel-Aufrufe, 70 % von Nicht-Followern']]
+          .map(function (s) { return '<div><div class="rt-sn">' + s[0] + '</div><div class="rt-sl">' + s[1] + '</div></div>'; }).join('');
+        hero.appendChild(st);
+      }
+      var st2 = hero.querySelector('.rt-stats');
+      function place() {
+        var hr = hero.getBoundingClientRect(), br = blk.getBoundingClientRect();
+        box.style.left = (br.left - hr.left) + 'px'; box.style.width = br.width + 'px';
+        box.style.bottom = (hr.bottom - br.top + 22) + 'px';
+        st2.style.left = (br.left - hr.left) + 'px'; st2.style.width = br.width + 'px';
+        st2.style.top = (br.bottom - hr.top + 34) + 'px';
+        var need = (br.bottom - hr.top) + 34 + st2.offsetHeight + 60;
+        if (need > hr.height) hero.style.minHeight = need + 'px';
+      }
+      place(); addEventListener('resize', place); addEventListener('load', place);
+      setTimeout(place, 600);
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') init(); else addEventListener('load', init);
+})();

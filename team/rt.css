@@ -61,3 +61,11 @@
 .rt-fl{background:var(--lime);color:var(--ink);font-weight:600;font-size:15px;padding:12px 24px;border-radius:6px}
 @media (max-width:900px){.rt{padding:70px 20px 60px}.rt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.rt-shots{grid-template-rows:none;grid-auto-rows:200px}.rt-shots div{grid-column:span 12 !important;grid-row:auto !important}.rt-nv{width:40px;height:40px}.rt-row{gap:8px}.rt-cta{padding:40px 22px}}
 @media (prefers-reduced-motion:reduce){.rt-fp,.rt-card,.rt-row,.rt-shots img{transition:none !important;animation:none !important}}
+/* Hero-Zusatz */
+.rt-hero{position:absolute;z-index:3;color:#f5f5f5;font-family:'Manrope','Poppins',sans-serif;pointer-events:none}
+.rt-hk{font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#f5f5f5}
+.rt-h1{margin:10px 0 0;font-family:'Manrope','Poppins',sans-serif;font-weight:800;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.02em;color:#C4E22E;text-transform:none}
+.rt-stats{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:20px 48px;color:#f5f5f5;font-family:'Manrope','Poppins',sans-serif}
+.rt-sn{font-weight:800;font-size:44px;line-height:1;color:#C4E22E}
+.rt-sl{margin-top:6px;font-size:14px;max-width:190px}
+@media (max-width:900px){.rt-sn{font-size:32px}.rt-stats{gap:16px 28px}}
