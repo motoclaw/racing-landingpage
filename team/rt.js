@@ -153,7 +153,7 @@
       if (h) {
         var sp = h.parentElement, c = sp.parentElement;
         h.textContent = 'Full Commitment.';
-        h.style.cssText += ';text-align:left!important;font-size:clamp(26px,3.6vw,52px)!important;line-height:1.05!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;margin:0!important';
+        h.style.cssText += ';text-transform:uppercase!important;font-style:italic!important;font-weight:800!important;letter-spacing:-.01em!important;text-align:left!important;font-size:clamp(26px,3.6vw,52px)!important;line-height:1.05!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;margin:0!important';
         sp.style.cssText += ';display:block!important;width:100%;font-size:inherit!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important';
         c.style.cssText += ';position:absolute!important;right:56px;top:46%;transform:translateY(-50%);width:520px;max-width:calc(100% - 112px);display:block!important;height:auto!important;padding:0!important;z-index:3';
         sec.style.position = 'relative';
