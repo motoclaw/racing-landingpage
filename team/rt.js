@@ -149,13 +149,13 @@
       var sh = document.createElement('div');
       sh.style.cssText = 'position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,0) 30%,rgba(20,20,20,.72) 100%);pointer-events:none';
       img.parentNode.appendChild(sh);
-      var q = [].filter.call(sec.querySelectorAll('.fe-block'), function (x) { return /LIFE IS/i.test(x.textContent); })[0];
-      if (q) {
-        q.style.overflow = 'visible'; q.style.zIndex = '2';
-        var h = q.querySelector('h1,h2,h3,p');
-        if (h) {
-          h.style.cssText += ';text-align:left!important;max-width:520px;margin:0 56px 0 auto!important;font-size:clamp(26px,3.6vw,52px)!important;line-height:1.05!important';
-        }
+      var h = [].filter.call(sec.querySelectorAll('h1,h2,h3'), function (x) { return /LIFE IS/i.test(x.textContent); })[0];
+      if (h) {
+        var sp = h.parentElement, c = sp.parentElement;
+        h.style.cssText += ';text-align:left!important;font-size:clamp(26px,3.6vw,52px)!important;line-height:1.05!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;margin:0!important';
+        sp.style.cssText += ';display:block!important;width:100%;font-size:inherit!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important';
+        c.style.cssText += ';position:absolute!important;right:56px;top:46%;transform:translateY(-50%);width:520px;max-width:calc(100% - 112px);display:block!important;height:auto!important;padding:0!important;z-index:3';
+        sec.style.position = 'relative';
       }
     } catch (e) {}
   }
