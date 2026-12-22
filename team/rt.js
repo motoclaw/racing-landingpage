@@ -45,6 +45,16 @@
   var root = document.getElementById('rt-root');
   if (!root) return;
   root.className = 'rt';
+  /* Squarespace-Block auf volle Breite stellen (Fluid Engine gibt nur ein schmales Raster vor) */
+  try {
+    var sec = root.closest('section');
+    if (sec) {
+      sec.style.background = '#f5f5f5'; sec.style.minHeight = '0';
+      var fe = root.closest('.fluid-engine'); if (fe) { fe.style.display = 'block'; fe.style.padding = '0'; fe.style.minHeight = '0'; }
+      var cw = sec.querySelector('.content-wrapper'); if (cw) { cw.style.padding = '0'; }
+      var blk = root.closest('.fe-block'); if (blk) { blk.style.gridArea = 'auto'; blk.style.width = '100%'; blk.style.position = 'relative'; }
+    }
+  } catch (e) {}
   root.innerHTML = html;
 
   var ov = null, cur = 0, last = null, timer = null;
