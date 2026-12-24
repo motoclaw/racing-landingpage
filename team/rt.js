@@ -14,7 +14,7 @@
   ];
   /* Nachwuchsteam: Einträge wie oben ergänzen (nur Vorname, Alter). Solange leer, bleibt der Bereich unsichtbar. */
   var kids = [
-    { n: 'Adi', a: '[Alter]', img: '', alt: '' },
+    { n: 'Adi', a: '12', img: '', alt: '', disc: 'Downhill', bio: 'Adi ist 12 Jahre alt und fährt seit sieben Jahren Rad. Aktuell sitzt er auf einem Canyon Sender CFR 2027.', goal: 'Erste Erfahrungen im iXS Cup U15 sammeln, im Propain Rookie Cup unter die Top 20 fahren und vor allem jede Menge Spaß haben.', quote: '' },
     { n: 'Moritz', a: '[Alter]', img: '', alt: '' },
     { n: 'Nicolas', a: '[Alter]', img: '', alt: '' },
     { n: 'Mika', a: '[Alter]', img: '', alt: '' },
@@ -27,6 +27,7 @@
       : '<div class="rt-nop"><b>?</b><span>Foto folgt</span></div>';
   }
   function card(r, i, tag, off) {
+    if (tag === 'div' && (r.bio || r.goal)) { tag = 'button'; i = riders.length + i; off = 1; }
     return '<' + tag + ' class="rt-card" style="transform:rotate(' + tilt[(i + off) % 4] + 'deg)"' +
       (tag === 'button' ? ' type="button" data-i="' + i + '" aria-label="' + esc(r.n) + ', ' + r.a + ' Jahre, Karte öffnen"' : '') + '>' +
       photo(r) + '<div class="rt-cap"><div><div class="rt-nm">' + esc(r.n) + '</div><div class="rt-ag">' + r.a + ' Jahre</div></div>' +
@@ -71,7 +72,7 @@
       (r.quote ? '<div class="rt-q">' + esc(r.quote) + '</div>' : '');
   }
   function show(i) {
-    cur = (i + riders.length) % riders.length; var r = riders[cur];
+    var all = riders.concat(kids); cur = (i + all.length) % all.length; var r = all[cur];
     ov.querySelector('.rt-fp').classList.remove('on');
     ov.querySelector('.rt-fl').textContent = 'Umdrehen';
     ov.querySelector('.rt-f').innerHTML = (r.img ? '<img src="' + B + r.img + '" alt="' + esc(r.alt) + '">' : '<div class="rt-nop"><b>?</b><span>Foto folgt</span></div>') +
