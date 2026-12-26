@@ -3,7 +3,7 @@
 (function () {
   var B = 'https://racing.mtbcoach.de/team/';
   var riders = [
-    { n: 'Leo', a: 21, img: 'leo.jpg', alt: 'Leo mit Rad im Herbstlaub', bio: 'Rennname: Takeo, sein japanischer Name. Leopold, genannt Leo, fetzte mit zwei Jahren auf dem Laufrad herum und saß mit viereinhalb auf dem Mountainbike. Runter will er bis heute nicht. Bei der Deutschen Meisterschaft fuhr er unter die Top 30. Sein Bike: Specialized Stumpjumper 15.', disc: 'Enduro', goal: 'Mehrere Rennen fahren, vor allem im europäischen Ausland, und dabei möglichst schnell sein.', quote: '' },
+    { n: 'Takeo', a: 21, img: 'leo.jpg', alt: 'Leo mit Rad im Herbstlaub', bio: 'Leo, eigentlich Leopold, fetzte schon mit zwei Jahren auf dem Laufrad durch die Gegend und saß mit viereinhalb auf dem Mountainbike. Runter will er bis heute nicht. Bei der Deutschen Meisterschaft fuhr er unter die Top 30. Sein Bike ist das Specialized Stumpjumper 15.', disc: 'Enduro', goal: 'Mehrere Rennen fahren, vor allem im europäischen Ausland, und dabei möglichst schnell sein.', quote: '' },
     { n: 'Leon', a: 22, img: 'leon.jpg', alt: 'Leon lächelt in die Kamera', bio: '', disc: '', goal: '', quote: '' },
     { n: 'Louis', a: 16, img: 'louis.jpg', alt: 'Louis mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' },
     { n: 'Lucie', a: 19, img: '', alt: '', bio: '', disc: '', goal: '', quote: '' },
