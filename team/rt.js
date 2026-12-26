@@ -10,7 +10,7 @@
     { n: 'Philip', a: 17, img: 'philip.jpg', alt: 'Philip mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' },
     { n: 'Nils', a: 15, img: 'nils.jpg', alt: 'Nils mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' },
     { n: 'Nynke', a: 17, img: 'nynke.jpg', alt: 'Nynke im pinken Helm', bio: '', disc: '', goal: '', quote: '' },
-    { n: 'Jona', a: 18, img: 'jona.jpg', alt: 'Jona mit Rad im Herbstlaub', bio: '', disc: '', goal: '', quote: '' }
+    { n: 'Jona', a: 18, img: 'jona.jpg', alt: 'Jona mit Rad im Herbstlaub', bio: 'Jona fährt seit sieben Jahren Mountainbike und seit zwei Jahren Enduro-Rennen. Bike: Raaw Madonna V3.', disc: 'Enduro', goal: 'Spaß auf dem Bike haben, möglichst viele Rennen mitnehmen und dabei verletzungsfrei bleiben.', quote: '' }
   ];
   /* Nachwuchsteam: Einträge wie oben ergänzen (nur Vorname, Alter). Solange leer, bleibt der Bereich unsichtbar. */
   var kids = [
